@@ -287,6 +287,13 @@ export function renderPending(container, hex) {
 export function renderMatch(container, result, { lineage = null, portfolio = null, onViewAll = null } = {}) {
   clear(container);
   const { match, bits, formats, randomization, hypervisor } = result;
+  const special =
+    result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
+    result.technology ?? result.technologyMac ?? result.technologyAddress ??
+    result.wellKnown ?? result.wellKnownMac ?? result.wellKnownAddress ??
+    result.reserved ?? result.reservedMac ?? result.reservedAddress ??
+    result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
+    result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
   const range = addressRange(match.prefix, match.prefixLen);
   const firstSeen = match.firstSeen ?? lineage?.firstSeen ?? null;
 
@@ -300,12 +307,14 @@ export function renderMatch(container, result, { lineage = null, portfolio = nul
           isSubdivided(match) ? badge(t('badge.subdivided'), 'warning') : null,
           match.isPrivate ? badge(t('badge.private'), 'warning') : null,
           hypervisor ? badge(t('badge.vm', { name: hypervisor.name })) : null,
+          special ? badge(t('badge.special', { name: special.name }), 'info') : null,
           randomization?.likely ? badge(t('badge.randomized'), 'warning') : null,
         ]),
       ]),
       macLine(formats.colon),
       bitSummary(bits),
       randomizationBanner(randomization),
+      special ? el('div', { class: 'banner banner--info' }, [el('strong', { text: special.name }), el('p', { text: special.purpose || '' })]) : null,
       detailList([
         ['detail.matchedPrefix', el('code', { text: colonize(match.prefix) })],
         [
@@ -348,6 +357,13 @@ export function renderMatch(container, result, { lineage = null, portfolio = nul
 export function renderNone(container, result) {
   clear(container);
   const { formats, bits, randomization, hypervisor } = result;
+  const special =
+    result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
+    result.technology ?? result.technologyMac ?? result.technologyAddress ??
+    result.wellKnown ?? result.wellKnownMac ?? result.wellKnownAddress ??
+    result.reserved ?? result.reservedMac ?? result.reservedAddress ??
+    result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
+    result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
 
   container.append(
     el('article', { class: 'card result-card' }, [
@@ -356,6 +372,7 @@ export function renderNone(container, result) {
         el('h2', { class: 'vendor', text: t('none.title') }),
         el('div', { class: 'badges' }, [
           hypervisor ? badge(t('badge.vm', { name: hypervisor.name })) : null,
+          special ? badge(t('badge.special', { name: special.name }), 'info') : null,
           randomization?.likely ? badge(t('badge.randomized'), 'warning') : null,
         ]),
       ]),
@@ -363,6 +380,7 @@ export function renderNone(container, result) {
       el('p', { text: t('none.description') }),
       bitSummary(bits),
       randomizationBanner(randomization),
+      special ? el('div', { class: 'banner banner--info' }, [el('strong', { text: special.name }), el('p', { text: special.purpose || '' })]) : null,
       el('section', { class: 'result-section' }, [
         el('h3', { text: t('result.formats') }),
         formatList(formats),

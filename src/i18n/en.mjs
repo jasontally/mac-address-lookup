@@ -76,6 +76,7 @@ export const en = {
     'Locally administered bit is set, which is unexpected for vendor-assigned hardware',
   'randomize.notRegistered':
     'Not registered to a vendor; a globally administered address can still be spoofed',
+  'randomize.specialMac': 'Matches a well-known special-purpose address: {name}',
 
   // Theme
   'theme.toDark': 'Switch to dark theme',
@@ -84,6 +85,7 @@ export const en = {
   // Badges
   'badge.private': 'Private registration',
   'badge.vm': 'Virtual machine: {name}',
+  'badge.special': 'Special address: {name}',
   'badge.randomized': 'Likely randomized',
   'badge.subdivided': 'OUI subdivided: vendor lookup does not apply',
 

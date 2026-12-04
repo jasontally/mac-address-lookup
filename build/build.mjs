@@ -27,6 +27,7 @@ import {
 } from './mcp-shards.mjs';
 import { writeLangPages } from './lang-pages.mjs';
 import { writeRecentPage } from './recent.mjs';
+import { writeChangelogPage } from './changelog.mjs';
 import { writeDimensionPages } from './dimensions.mjs';
 import { createPageTracker, finalizePageHashes, loadPreviousPageHashes, recordDistFile, urlToDistPath } from './page-hashes.mjs';
 import { REGISTRIES } from './registries.mjs';
@@ -369,6 +370,24 @@ if (!flags.has('--no-pages')) {
     });
     await recordDistFile(pageTracker, { distDir, distRelativePath: 'recent.html', site: SITE });
   }
+
+  // /changelog: same two-pass date handling as /recent.
+  const changelogUrl = `${SITE}/changelog`;
+  const changelogPriorDate = pageTracker?.priorLastmod(changelogUrl) ?? (pageTracker ? refreshDate : null);
+  await writeChangelogPage({
+    distDir,
+    assets: staticAssets,
+    dataUpdated: changelogPriorDate,
+  });
+  await recordDistFile(pageTracker, { distDir, distRelativePath: 'changelog.html', site: SITE });
+  if (pageTracker?.changedSince(changelogUrl)) {
+    await writeChangelogPage({
+      distDir,
+      assets: staticAssets,
+      dataUpdated: refreshDate,
+    });
+    await recordDistFile(pageTracker, { distDir, distRelativePath: 'changelog.html', site: SITE });
+  }
   console.log(
     `  /recent: ${recent.length} newest blocks, first ${recent[0]?.prefix ?? 'n/a'} (${recent[0]?.firstSeen ?? ''})`,
   );
@@ -405,7 +424,7 @@ if (!flags.has('--no-pages')) {
     pageBudget,
     vendorPriority,
     lastmod: refreshDate,
-    extraUrls: ['/help', '/recent', '/privacy', '/terms'],
+    extraUrls: ['/help', '/recent', '/changelog', '/privacy', '/terms'],
     // The dimension detail pages ride in `dimensionUrls`, which every scope
     // from `country` up includes. Listing them here as well put each one in
     // the sitemap twice.

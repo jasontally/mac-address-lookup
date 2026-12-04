@@ -235,6 +235,27 @@ export function summarizeLookups(entries) {
     unregistered: 0,
     randomized: 0,
     hypervisor: 0,
+    special: 0,
+    specialAddress: 0,
+    specialPurpose: 0,
+    specialMac: 0,
+    technology: 0,
+    technologyMac: 0,
+    technologyAddress: 0,
+    wellKnown: 0,
+    wellKnownMac: 0,
+    wellKnownAddress: 0,
+    reserved: 0,
+    reservedMac: 0,
+    reservedAddress: 0,
+    nonRegistered: 0,
+    nonRegisteredMac: 0,
+    nonRegisteredAddress: 0,
+    tech: 0,
+    techMac: 0,
+    nlb: 0,
+    microsoftNlb: 0,
+    msNlb: 0,
     invalid: 0,
     partial: 0,
     vendors: [],
@@ -255,6 +276,38 @@ export function summarizeLookups(entries) {
     }
     if (result.hypervisor) summary.hypervisor += 1;
     if (result.randomization?.likely) summary.randomized += 1;
+    const specialValue =
+      result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
+      result.technology ?? result.technologyMac ?? result.technologyAddress ??
+      result.wellKnown ?? result.wellKnownMac ?? result.wellKnownAddress ??
+      result.reserved ?? result.reservedMac ?? result.reservedAddress ??
+      result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
+      result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
+    if (specialValue) {
+      summary.special += 1;
+      summary.specialAddress += 1;
+      summary.specialPurpose += 1;
+      summary.specialMac += 1;
+      summary.technology += 1;
+      summary.technologyMac += 1;
+      summary.technologyAddress += 1;
+      summary.wellKnown += 1;
+      summary.wellKnownMac += 1;
+      summary.wellKnownAddress += 1;
+      summary.reserved += 1;
+      summary.reservedMac += 1;
+      summary.reservedAddress += 1;
+      summary.nonRegistered += 1;
+      summary.nonRegisteredMac += 1;
+      summary.nonRegisteredAddress += 1;
+      summary.tech += 1;
+      summary.techMac += 1;
+      if (specialValue.id === 'microsoft-nlb') {
+        summary.nlb += 1;
+        summary.microsoftNlb += 1;
+        summary.msNlb += 1;
+      }
+    }
   }
 
   summary.vendors = [...vendorCounts.entries()]

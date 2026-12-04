@@ -541,7 +541,8 @@ ${renderEnrichment(enrich)}${renderRelated(related, { record, vendorHub })}
           <a href="https://github.com/jasontally/mac-address-lookup" rel="noopener" data-i18n="footer.source">Source on GitHub</a> ·
           <a href="/help#mcp" data-i18n="footer.mcp">Connect via stateless MCP</a> ·
           <a href="/privacy">Privacy</a> ·
-          <a href="/terms">Terms</a>
+          <a href="/terms">Terms</a> ·
+          <a href="/changelog">Changelog</a>
         </p>
       </div>
     </footer>

@@ -300,7 +300,7 @@ test('the legal pages are in the sitemap scope and the change tracker', async ()
   const build = await read('build/build.mjs');
   assert.match(
     build,
-    /extraUrls: \['\/help', '\/recent', '\/privacy', '\/terms'\]/,
+    /extraUrls: \['\/help', '\/recent', '\/changelog', '\/privacy', '\/terms'\]/,
     'both pages are submitted to the sitemap',
   );
   assert.match(build, /'privacy\.html', 'terms\.html'\]/, 'both are tracked for IndexNow');

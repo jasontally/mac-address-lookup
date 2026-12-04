@@ -1,6 +1,34 @@
 export { normalizeInput, analyzeBits } from './input.mjs';
 export { formatAddress } from './formats.mjs';
-export { detectHypervisor, classifyRandomization } from './vendors.mjs';
+export {
+  detectHypervisor,
+  classifyRandomization,
+  detectSpecialMac,
+  detectSpecial,
+  detectSpecialAddress,
+  detectSpecialPurpose,
+  detectTechnology,
+  detectTechnologyMac,
+  detectTechnologyAddress,
+  detectWellKnownMac,
+  detectWellKnown,
+  detectWellKnownAddress,
+  detectReservedMac,
+  detectReserved,
+  detectReservedAddress,
+  detectNonRegisteredMac,
+  detectNonRegistered,
+  detectNonRegisteredAddress,
+  detectTechMac,
+  detectTech,
+  detectNlb,
+  detectMicrosoftNlb,
+  detectMsNlb,
+  classifySpecial,
+  classifySpecialMac,
+  classifyTechnology,
+  classifyWellKnownMac,
+} from './vendors.mjs';
 export { createRegistry } from './registry.mjs';
 export { createLineageIndex } from './lineage.mjs';
 export { lookup } from './lookup.mjs';

@@ -26,6 +26,14 @@ export function exportRow({ raw, result }) {
   }
   if (result.hypervisor) row.flags.push(`VM: ${result.hypervisor.name}`);
   if (result.randomization?.likely) row.flags.push('randomized');
+  const specialValue =
+    result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
+    result.technology ?? result.technologyMac ?? result.technologyAddress ??
+    result.wellKnown ?? result.wellKnownMac ?? result.wellKnownAddress ??
+    result.reserved ?? result.reservedMac ?? result.reservedAddress ??
+    result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
+    result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
+  if (specialValue) row.flags.push(specialValue.name);
   return row;
 }
 
