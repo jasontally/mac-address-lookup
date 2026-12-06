@@ -1175,3 +1175,34 @@ textarea {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Batch rows link to the single-address view. */
+.batch-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+}
+
+.batch-link:hover {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+.click-ripple {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border: 2px solid #5aa2ff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  animation: click-ripple 0.55s ease-out forwards;
+}
+
+@keyframes click-ripple {
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(4.5); opacity: 0; }
+}

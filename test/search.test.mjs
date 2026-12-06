@@ -174,6 +174,31 @@ test('summarizeLookups aggregates vendors and flags', () => {
   ]);
 });
 
+test('summarizeLookups counts special addresses separately from unregistered', () => {
+  const entries = [
+    {
+      result: {
+        kind: 'none',
+        special: { id: 'microsoft-nlb', name: 'Microsoft NLB (unicast mode)' },
+        hypervisor: null,
+        randomization: { likely: false },
+      },
+    },
+    {
+      result: {
+        kind: 'none',
+        special: { id: 'microsoft-nlb', name: 'Microsoft NLB (unicast mode, host 1)' },
+        hypervisor: null,
+        randomization: { likely: false },
+      },
+    },
+    { result: { kind: 'none', hypervisor: null, randomization: { likely: false } } },
+  ];
+  const summary = summarizeLookups(entries);
+  assert.equal(summary.special, 2);
+  assert.equal(summary.unregistered, 1);
+});
+
 test('countryName resolves codes, aliases, and unknown values', () => {
   assert.equal(countryName('DE'), 'Germany');
   assert.equal(countryName('us'), 'United States');

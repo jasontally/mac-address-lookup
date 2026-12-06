@@ -284,16 +284,22 @@ export function renderPending(container, hex) {
   );
 }
 
-export function renderMatch(container, result, { lineage = null, portfolio = null, onViewAll = null } = {}) {
-  clear(container);
-  const { match, bits, formats, randomization, hypervisor } = result;
-  const special =
+/** The special-purpose match on a result, under any of its aliases. */
+export function specialOf(result) {
+  return (
     result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
     result.technology ?? result.technologyMac ?? result.technologyAddress ??
     result.wellKnown ?? result.wellKnownMac ?? result.wellKnownAddress ??
     result.reserved ?? result.reservedMac ?? result.reservedAddress ??
     result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
-    result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
+    result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null
+  );
+}
+
+export function renderMatch(container, result, { lineage = null, portfolio = null, onViewAll = null } = {}) {
+  clear(container);
+  const { match, bits, formats, randomization, hypervisor } = result;
+  const special = specialOf(result);
   const range = addressRange(match.prefix, match.prefixLen);
   const firstSeen = match.firstSeen ?? lineage?.firstSeen ?? null;
 
@@ -357,13 +363,7 @@ export function renderMatch(container, result, { lineage = null, portfolio = nul
 export function renderNone(container, result) {
   clear(container);
   const { formats, bits, randomization, hypervisor } = result;
-  const special =
-    result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
-    result.technology ?? result.technologyMac ?? result.technologyAddress ??
-    result.wellKnown ?? result.wellKnownMac ?? result.wellKnownAddress ??
-    result.reserved ?? result.reservedMac ?? result.reservedAddress ??
-    result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
-    result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
+  const special = specialOf(result);
 
   container.append(
     el('article', { class: 'card result-card' }, [
@@ -458,6 +458,7 @@ function summaryLine(summary) {
   for (const vendor of summary.vendors) parts.push(`${vendor.name} ×${vendor.count}`);
   if (summary.randomized) parts.push(t('summary.randomized', { count: formatCount(summary.randomized) }));
   if (summary.hypervisor) parts.push(t('summary.hypervisor', { count: formatCount(summary.hypervisor) }));
+  if (summary.special) parts.push(t('summary.special', { count: formatCount(summary.special) }));
   if (summary.unregistered) parts.push(t('summary.unregistered', { count: formatCount(summary.unregistered) }));
   if (summary.partial) parts.push(t('summary.partial', { count: formatCount(summary.partial) }));
   if (summary.invalid) parts.push(t('summary.invalid', { count: formatCount(summary.invalid) }));
@@ -468,20 +469,25 @@ export function renderBatch(container, entries, { summary = null, extracted = fa
   clear(container);
 
   const rows = entries.map(({ raw, result }) => {
+    const special = specialOf(result);
     let label;
     if (result.kind === 'match') label = result.match.orgName || t('result.unknownOrg');
     else if (result.kind === 'invalid') label = invalidMessage(result.error);
     else if (result.kind === 'partial') label = tCount('partial.matching', result.total, { count: formatCount(result.total) });
-    else label = t('batch.unregistered');
+    else label = special ? special.name : t('batch.unregistered');
 
     const flags = [];
     if (result.kind === 'match') flags.push(result.match.blockType);
+    if (special) flags.push(special.flag ?? special.purpose ?? special.name);
     if (result.hypervisor) flags.push(`VM: ${result.hypervisor.name}`);
     if (result.randomization?.likely) flags.push(t('badge.randomized'));
 
+    const input = result.input ? colonize(result.input.hex) : raw;
     return el('tr', {}, [
       el('td', { 'data-label': t('table.input'), class: 'mono' }, [
-        result.input ? colonize(result.input.hex) : raw,
+        result.input
+          ? el('a', { href: `/${result.input.hex}`, class: 'batch-link' }, [input])
+          : input,
       ]),
       el('td', { 'data-label': t('table.result'), class: 'org' }, [label]),
       el('td', { 'data-label': t('table.flags') }, [flags.length ? flags.join(' · ') : '-']),

@@ -263,19 +263,6 @@ export function summarizeLookups(entries) {
   const vendorCounts = new Map();
 
   for (const { result } of entries) {
-    if (result.kind === 'match') {
-      summary.matched += 1;
-      const name = result.match.orgName || 'Unknown organization';
-      vendorCounts.set(name, (vendorCounts.get(name) ?? 0) + 1);
-    } else if (result.kind === 'none') {
-      summary.unregistered += 1;
-    } else if (result.kind === 'partial') {
-      summary.partial += 1;
-    } else {
-      summary.invalid += 1;
-    }
-    if (result.hypervisor) summary.hypervisor += 1;
-    if (result.randomization?.likely) summary.randomized += 1;
     const specialValue =
       result.special ?? result.specialAddress ?? result.specialPurpose ?? result.specialMac ??
       result.technology ?? result.technologyMac ?? result.technologyAddress ??
@@ -283,6 +270,19 @@ export function summarizeLookups(entries) {
       result.reserved ?? result.reservedMac ?? result.reservedAddress ??
       result.nonRegistered ?? result.nonRegisteredMac ?? result.nonRegisteredAddress ??
       result.tech ?? result.techMac ?? result.nlb ?? result.microsoftNlb ?? result.msNlb ?? null;
+    if (result.kind === 'match') {
+      summary.matched += 1;
+      const name = result.match.orgName || 'Unknown organization';
+      vendorCounts.set(name, (vendorCounts.get(name) ?? 0) + 1);
+    } else if (result.kind === 'none') {
+      if (!specialValue) summary.unregistered += 1;
+    } else if (result.kind === 'partial') {
+      summary.partial += 1;
+    } else {
+      summary.invalid += 1;
+    }
+    if (result.hypervisor) summary.hypervisor += 1;
+    if (result.randomization?.likely) summary.randomized += 1;
     if (specialValue) {
       summary.special += 1;
       summary.specialAddress += 1;

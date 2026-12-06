@@ -152,6 +152,7 @@ export const en = {
   'summary.addresses': '{count} addresses',
   'summary.randomized': '{count} randomized',
   'summary.hypervisor': '{count} virtual machine',
+  'summary.special': '{count} special-purpose',
   'summary.unregistered': '{count} unregistered',
   'summary.invalid': '{count} invalid',
   'summary.partial': '{count} partial',

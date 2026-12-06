@@ -33,24 +33,24 @@ export function detectHypervisor(hex) {
  */
 const SPECIAL_MAC_PREFIXES = [
   // Microsoft NLB
-  { prefix: '02BF', id: 'microsoft-nlb', name: 'Microsoft NLB (unicast mode)', purpose: 'Cluster virtual MAC for inbound traffic (unknown unicast flooding)' },
-  { prefix: '03BF', id: 'microsoft-nlb', name: 'Microsoft NLB (multicast mode)', purpose: 'Cluster virtual MAC for inbound traffic (multicast)' },
-  { prefix: '01005E7F', id: 'microsoft-nlb', name: 'Microsoft NLB (IGMP multicast mode)', purpose: 'Cluster virtual MAC for inbound traffic (IGMP multicast)' },
+  { prefix: '02BF', id: 'microsoft-nlb', name: 'Microsoft NLB (unicast mode)', purpose: 'Cluster virtual MAC for inbound traffic (unknown unicast flooding)', flag: 'Unknown unicast flooding' },
+  { prefix: '03BF', id: 'microsoft-nlb', name: 'Microsoft NLB (multicast mode)', purpose: 'Cluster virtual MAC for inbound traffic (multicast)', flag: 'Multicast' },
+  { prefix: '01005E7F', id: 'microsoft-nlb', name: 'Microsoft NLB (IGMP multicast mode)', purpose: 'Cluster virtual MAC for inbound traffic (IGMP multicast)', flag: 'IGMP multicast' },
   // Broadcast / all-zero
-  { prefix: 'FFFFFFFFFFFF', id: 'broadcast', name: 'Broadcast address', purpose: 'Layer-2 broadcast, not a device address' },
-  { prefix: '000000000000', id: 'all-zeros', name: 'All-zero address', purpose: 'Not a device address' },
+  { prefix: 'FFFFFFFFFFFF', id: 'broadcast', name: 'Broadcast address', purpose: 'Layer-2 broadcast, not a device address', flag: 'Broadcast' },
+  { prefix: '000000000000', id: 'all-zeros', name: 'All-zero address', purpose: 'Not a device address', flag: 'Not a device address' },
   // IP multicast
-  { prefix: '01005E', id: 'ipv4-multicast', name: 'IPv4 multicast (RFC 1112)', purpose: 'Derived from an IPv4 multicast group address' },
-  { prefix: '3333', id: 'ipv6-multicast', name: 'IPv6 multicast (RFC 4291)', purpose: 'Derived from an IPv6 multicast group address' },
+  { prefix: '01005E', id: 'ipv4-multicast', name: 'IPv4 multicast (RFC 1112)', purpose: 'Derived from an IPv4 multicast group address', flag: 'IPv4 multicast' },
+  { prefix: '3333', id: 'ipv6-multicast', name: 'IPv6 multicast (RFC 4291)', purpose: 'Derived from an IPv6 multicast group address', flag: 'IPv6 multicast' },
   // First-hop redundancy / virtual routers
-  { prefix: '00005E0001', id: 'vrrp', name: 'VRRP/CARP virtual router', purpose: 'Virtual router MAC (VRRP/CARP)' },
-  { prefix: '00000C07AC', id: 'hsrp', name: 'Cisco HSRP virtual router', purpose: 'Hot Standby Router Protocol virtual MAC' },
-  { prefix: '0007B400', id: 'glbp', name: 'Cisco GLBP virtual MAC', purpose: 'Gateway Load Balancing Protocol virtual MAC' },
+  { prefix: '00005E0001', id: 'vrrp', name: 'VRRP/CARP virtual router', purpose: 'Virtual router MAC (VRRP/CARP)', flag: 'VRRP/CARP' },
+  { prefix: '00000C07AC', id: 'hsrp', name: 'Cisco HSRP virtual router', purpose: 'Hot Standby Router Protocol virtual MAC', flag: 'HSRP' },
+  { prefix: '0007B400', id: 'glbp', name: 'Cisco GLBP virtual MAC', purpose: 'Gateway Load Balancing Protocol virtual MAC', flag: 'GLBP' },
   // IEEE 802.1 reserved (bridge protocols)
-  { prefix: '0180C20000', id: 'ieee-802-1', name: 'IEEE 802.1 reserved (STP/RSTP/MSTP, LACP, EAPOL, LLDP, etc.)', purpose: 'Reserved bridge-protocol address' },
+  { prefix: '0180C20000', id: 'ieee-802-1', name: 'IEEE 802.1 reserved (STP/RSTP/MSTP, LACP, EAPOL, LLDP, etc.)', purpose: 'Reserved bridge-protocol address', flag: 'Reserved' },
   // Cisco discovery / spanning tree
-  { prefix: '01000CCCCCCC', id: 'cdp', name: 'Cisco Discovery Protocol (CDP)', purpose: 'Cisco device discovery' },
-  { prefix: '01000CCCCCCD', id: 'pvst', name: 'Cisco Per-VLAN Spanning Tree (PVST+)', purpose: 'Cisco PVST+ BPDUs' },
+  { prefix: '01000CCCCCCC', id: 'cdp', name: 'Cisco Discovery Protocol (CDP)', purpose: 'Cisco device discovery', flag: 'CDP' },
+  { prefix: '01000CCCCCCD', id: 'pvst', name: 'Cisco Per-VLAN Spanning Tree (PVST+)', purpose: 'Cisco PVST+ BPDUs', flag: 'PVST+' },
 ].sort((a, b) => b.prefix.length - a.prefix.length);
 
 /** Detect a well-known special/non-vendor MAC, or return null. */
@@ -69,12 +69,13 @@ export function detectSpecialMac(hex) {
       name: `Microsoft NLB (unicast mode, host ${secondOctet})`,
       prefix: upper.slice(0, 4),
       purpose: 'Per-node source MAC for outbound traffic (known unicast)',
+      flag: 'Known unicast',
     };
   }
 
   for (const entry of SPECIAL_MAC_PREFIXES) {
     if (upper.length >= entry.prefix.length && upper.startsWith(entry.prefix)) {
-      return { id: entry.id, name: entry.name, prefix: entry.prefix, purpose: entry.purpose };
+      return { id: entry.id, name: entry.name, prefix: entry.prefix, purpose: entry.purpose, flag: entry.flag };
     }
   }
   return null;

@@ -460,3 +460,14 @@ if (!staticPage) {
     if (value !== '') location.assign(`/${encodeURIComponent(value)}`);
   });
 }
+
+if (typeof document !== 'undefined') {
+  document.addEventListener('pointerdown', (event) => {
+    const ripple = document.createElement('span');
+    ripple.className = 'click-ripple';
+    ripple.style.left = `${event.clientX}px`;
+    ripple.style.top = `${event.clientY}px`;
+    document.body.append(ripple);
+    setTimeout(() => ripple.remove(), 600);
+  }, true);
+}
