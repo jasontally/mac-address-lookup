@@ -435,10 +435,17 @@ export function renderPrefixPage({
     <meta property="og:image:alt" content="MAC Address Lookup" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="${assets.cssFile}" />
+    <style>
+      html { background: #fbfbfb; }
+      html[data-mode='dark'] { background: #0f0f0f; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-mode='light']) { background: #0f0f0f; }
+      }
+    </style>
     <script>
       ${THEME_BOOT}
     </script>
+    <link rel="stylesheet" href="${assets.cssFile}" />
     <script>
       // Pre-rendered pages keep English HTML for crawlers; the app swaps
       // translated labels after boot. Provide the decode worker URL early.

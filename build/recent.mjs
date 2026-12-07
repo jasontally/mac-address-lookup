@@ -65,11 +65,18 @@ export function renderRecentPage({ blocks, assets, dataUpdated = null }) {
     <link rel="alternate" type="text/markdown" href="/help.md" />
     <link rel="describedby" type="text/plain" href="/llms.txt" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="${assets.cssFile}" />
+    <style>
+      html { background: #fbfbfb; }
+      html[data-mode='dark'] { background: #0f0f0f; }
+      @media (prefers-color-scheme: dark) {
+        html:not([data-mode='light']) { background: #0f0f0f; }
+      }
+    </style>
     <script>
       ${BOOT}
       window.__malWorker = '${escapeHtml(assets.workerFile)}';
     </script>
+    <link rel="stylesheet" href="${assets.cssFile}" />
     <script type="module" src="${assets.staticFile ?? assets.appFile}"></script>
   </head>
   <body data-static-page="true">
