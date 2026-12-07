@@ -1206,3 +1206,6 @@ textarea {
   0% { transform: scale(0.35); opacity: 0.95; }
   100% { transform: scale(4.5); opacity: 0; }
 }
+
+.page-overlay{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--color-canvas);color:var(--text-default)}
+html.page-overlay-open{overflow:hidden}

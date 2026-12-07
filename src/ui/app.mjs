@@ -30,6 +30,7 @@ import {
 } from './result.mjs';
 import { canonicalQuery, parseLookup, splitBatch } from './router.mjs';
 import { initTheme } from './theme.mjs';
+import { wireLinkNav } from './linknav.mjs';
 
 const MAX_BATCH = 250;
 
@@ -48,6 +49,7 @@ const ui = {
 
 await initI18n();
 initTheme({ toggleButton: ui.themeToggle });
+wireLinkNav();
 wireCopyButtons();
 
 // Pre-rendered cards keep English HTML for crawlers; swap the translatable

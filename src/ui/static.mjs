@@ -7,6 +7,7 @@
 
 import { LOCALE_NAMES, SUPPORTED_LOCALES, applyDom, getLocale, initI18n, setLocale } from '../i18n/index.mjs';
 import { initTheme } from './theme.mjs';
+import { wireLinkNav } from './linknav.mjs';
 import { wireCopyButtons } from './clipboard.mjs';
 import { formatCount, formatDate } from './format.mjs';
 
@@ -91,6 +92,7 @@ function wireAllocationTimelines() {
 
 await initI18n();
 initTheme({ toggleButton: themeToggle });
+wireLinkNav();
 wireCopyButtons();
 wireAllocationTimelines();
 
